@@ -275,6 +275,13 @@ booking-fly/
     
 ```
 
+Once that the code has been generated, the dependencies should be installed:
+
+```shell
+~/projects/booking-fly> go mod tidy
+```
+
+
 Now your project is ready to run with the following command: 
 
 ```shell
