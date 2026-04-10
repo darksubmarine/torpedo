@@ -424,3 +424,14 @@ func (s *ServiceBase) nestedLoading{{ .Ref.Name | ToTitle}}(entity *{{$.EntityNa
 
 
 {{end}}{{end}}
+
+
+// ServiceBase implements the interface IServiceBase
+type ServiceWrapper struct {
+    ServiceBase
+}
+
+// Create given a new entity this one is populated with ID and creation timestamp and finally saved into the repository
+func (s *ServiceWrapper) Create(ctx context.IDataMap, ety *{{.EntityName}}) (*{{.EntityName}}, error) {
+
+}
