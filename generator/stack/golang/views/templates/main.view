@@ -27,5 +27,7 @@ func main() {
 }
 
 func fetchConfig(env string) conf.Map {
-	return conf.Load(verboseInit, conf.NewYamlLoader(fmt.Sprintf("./config-%s.yaml", env)))
+	return conf.Load(verboseInit,
+	conf.NewYamlLoader("./config.yaml"),
+	conf.NewYamlLoader(fmt.Sprintf("./config-%s.yaml", env)))
 }

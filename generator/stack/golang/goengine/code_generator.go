@@ -170,7 +170,7 @@ func (c *CodeGenerator) writeEntityCode(view *data.EntityView) []error {
 func (c *CodeGenerator) generateEntityCodeMain(view *data.EntityView) []error {
 
 	// creates entity dir if not exists
-	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.Name)
+	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.PackageName())
 	if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
 		return []error{err}
 	}
@@ -210,7 +210,7 @@ func (c *CodeGenerator) generateEntityCodeInputs(view *data.EntityView) []error 
 func (c *CodeGenerator) generateEntityCodeInputsHTTP(view *data.EntityView) []error {
 
 	// creates entity inputs dir if not exists
-	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.Name, "inputs", "http", "gin")
+	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.PackageName(), "inputs", "http", "gin")
 	if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
 		return []error{err}
 	}
@@ -273,7 +273,7 @@ func (c *CodeGenerator) generateEntityCodeOutputs(view *data.EntityView) []error
 func (c *CodeGenerator) generateEntityCodeOutputsMemory(view *data.EntityView) []error {
 
 	// creates entity inputs dir if not exists
-	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.Name, "outputs", "memory")
+	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.PackageName(), "outputs", "memory")
 	if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
 		return []error{err}
 	}
@@ -295,7 +295,7 @@ func (c *CodeGenerator) generateEntityCodeOutputsMemory(view *data.EntityView) [
 func (c *CodeGenerator) generateEntityCodeOutputsMongoDB(view *data.EntityView) []error {
 
 	// creates entity inputs dir if not exists
-	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.Name, "outputs", "mongodb")
+	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.PackageName(), "outputs", "mongodb")
 	if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
 		return []error{err}
 	}
@@ -319,7 +319,7 @@ func (c *CodeGenerator) generateEntityCodeOutputsMongoDB(view *data.EntityView) 
 func (c *CodeGenerator) generateEntityCodeOutputsSql(view *data.EntityView) []error {
 
 	// creates entity inputs dir if not exists
-	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.Name, "outputs", "sql")
+	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.PackageName(), "outputs", "sql")
 	if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
 		return []error{err}
 	}
@@ -343,7 +343,7 @@ func (c *CodeGenerator) generateEntityCodeOutputsSql(view *data.EntityView) []er
 func (c *CodeGenerator) generateEntityCodeOutputsRedis(view *data.EntityView) []error {
 
 	// creates entity inputs dir if not exists
-	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.Name, "outputs", "redis")
+	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.PackageName(), "outputs", "redis")
 	if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
 		return []error{err}
 	}
@@ -367,7 +367,7 @@ func (c *CodeGenerator) generateEntityCodeOutputsRedis(view *data.EntityView) []
 func (c *CodeGenerator) generateEntityCodeOutputsRedisMongoDB(view *data.EntityView) []error {
 
 	// creates entity inputs dir if not exists
-	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.Name, "outputs", "redis_mongodb")
+	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.PackageName(), "outputs", "redis_mongodb")
 	if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
 		return []error{err}
 	}
@@ -388,7 +388,7 @@ func (c *CodeGenerator) generateEntityCodeOutputsRedisMongoDB(view *data.EntityV
 func (c *CodeGenerator) generateEntityCodeOutputsRedisSql(view *data.EntityView) []error {
 
 	// creates entity inputs dir if not exists
-	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.Name, "outputs", "redis_sql")
+	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.PackageName(), "outputs", "redis_sql")
 	if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
 		return []error{err}
 	}
@@ -409,7 +409,7 @@ func (c *CodeGenerator) generateEntityCodeOutputsRedisSql(view *data.EntityView)
 func (c *CodeGenerator) generateEntityCodeTesting(view *data.EntityView) []error {
 
 	// creates entity inputs dir if not exists
-	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.Name, "testing", "mocks")
+	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.PackageName(), "testing", "mocks")
 	if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
 		return []error{err}
 	}
@@ -446,7 +446,7 @@ func (c *CodeGenerator) generateEntityDI(view *data.EntityView) []error {
 func (c *CodeGenerator) generateEntityDocs(view *data.EntityView) []error {
 
 	// creates entity dir if not exists
-	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.Name)
+	dirPath := path.Join(c.opts.ProjectDir(), c.opts.EntityPath(), view.PackageName())
 	if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
 		return []error{err}
 	}
@@ -607,6 +607,7 @@ func (c *CodeGenerator) generateAppConf(view *data.AppView) []error {
 	// write code.
 	toWrite := []templateFile{
 		// Configuration
+		{fileName: "config.yaml", tpl: views.TplAppConfYaml, regenerated: false},
 		{fileName: "config-dev.yaml", tpl: views.TplAppConfYaml, regenerated: false},
 		{fileName: "config-stage.yaml", tpl: views.TplAppConfYaml, regenerated: false},
 		{fileName: "config-prod.yaml", tpl: views.TplAppConfYaml, regenerated: false},
